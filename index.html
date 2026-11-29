@@ -4460,7 +4460,14 @@ img {
         if (name === "data-embedded-src") return;
         const value = element.getAttribute(name);
         if (!value || !value.includes("__ASSET_")) return;
-        element.setAttribute(name, __saReplaceImageTokens(value));
+        const resolvedValue = __saReplaceImageTokens(value);
+        const resolvedName = name === "data-preview-data-embedded-src"
+          ? "data-preview-src"
+          : name === "data-gallery-data-embedded-src"
+            ? "data-gallery-src"
+            : name;
+        if (resolvedName !== name) element.removeAttribute(name);
+        element.setAttribute(resolvedName, resolvedValue);
       });
     });
 
