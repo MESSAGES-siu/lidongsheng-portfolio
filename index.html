@@ -851,14 +851,7 @@ a {
     transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.video-chapter-particle /* Featured installation cases stay sharp and fully readable. */
-.video-card.install-case-card {
-  --case-opacity: 1;
-  --video-blur: 0px;
-  --video-copy-opacity: 1;
-}
-
-.video-card-media {
+.video-chapter-particle .video-card-media {
   aspect-ratio: 1;
 }
 
@@ -4507,7 +4500,7 @@ img {
 
     const __saVideos = [...document.querySelectorAll("video[data-embedded-src]")];
     document.querySelectorAll("video[data-lazy-src]").forEach((video) => {
-      const load = () => { video.src = video.dataset.lazySrc; video.removeAttribute("data-lazy-src"); video.load(); };
+      const load = () => { if (!video.hasAttribute("data-lazy-src")) return; const source = video.getAttribute("data-lazy-src"); if (!source) return; video.src = source; video.removeAttribute("data-lazy-src"); video.load(); };
       video.addEventListener("pointerenter", load, { once: true });
       video.addEventListener("focusin", load, { once: true });
       video.addEventListener("click", load, { once: true });
