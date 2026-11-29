@@ -4499,14 +4499,39 @@ img {
     };
 
     const __saVideos = [...document.querySelectorAll("video[data-embedded-src]")];
+    const __saTouchPlayback = matchMedia("(max-width: 1180px), (pointer: coarse)").matches;
+    const __saLoadVideoForTouch = (video) => {
+      const token = video?.dataset.embeddedSrc;
+      if (!token) return;
+      const url = __saUrls.get(token) || __saMeta.get(token)?.url;
+      if (url) {
+        video.src = url;
+        video.removeAttribute("data-embedded-src");
+        video.preload = "none";
+        video.load();
+        return;
+      }
+      __saEnqueue(video);
+    };
     document.querySelectorAll("video[data-lazy-src]").forEach((video) => {
       const load = () => { if (!video.hasAttribute("data-lazy-src")) return; const source = video.getAttribute("data-lazy-src"); if (!source) return; video.src = source; video.removeAttribute("data-lazy-src"); video.load(); };
-      video.addEventListener("pointerenter", load, { once: true });
       video.addEventListener("focusin", load, { once: true });
       video.addEventListener("click", load, { once: true });
-      if ("IntersectionObserver" in window) { const io = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: "180px" }); io.observe(video); }
+      if (__saTouchPlayback) {
+        video.addEventListener("pointerdown", load, { once: true });
+      } else {
+        video.addEventListener("pointerenter", load, { once: true });
+        if ("IntersectionObserver" in window) { const io = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: "180px" }); io.observe(video); }
+      }
     });
-    if ("IntersectionObserver" in window) {
+    if (__saTouchPlayback) {
+      __saVideos.forEach((video) => {
+        video.preload = "none";
+        video.addEventListener("pointerdown", () => __saLoadVideoForTouch(video), { once: true });
+        video.addEventListener("focusin", () => __saLoadVideoForTouch(video), { once: true });
+        video.addEventListener("click", () => __saLoadVideoForTouch(video), { once: true });
+      });
+    } else if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
@@ -4522,7 +4547,7 @@ img {
       __saVideos.forEach(__saEnqueue);
     }
 
-    __saVideos.forEach((video) => {
+    if (!__saTouchPlayback) __saVideos.forEach((video) => {
       video.addEventListener("pointerenter", () => __saEnqueue(video), { once: true });
       video.addEventListener("focusin", () => __saEnqueue(video), { once: true });
       video.addEventListener("click", () => __saEnqueue(video), { once: true });
@@ -4551,6 +4576,7 @@ const heroTitle = document.querySelector("#hero-title");
 const darkSurfaces = [hero, ...document.querySelectorAll(".dark-surface")].filter(Boolean);
 const videos = document.querySelectorAll("video");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const touchPlayback = window.matchMedia("(max-width: 1180px), (pointer: coarse)").matches;
 const modelStories = [...document.querySelectorAll("[data-model-story]")];
 
 let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -4738,7 +4764,7 @@ const playManagedVideo = (video) => {
 
 const syncAutoPlayingVideos = () => {
   videoAutoPlayRaf = null;
-  if (reduceMotion || document.hidden) {
+  if (touchPlayback || reduceMotion || document.hidden) {
     autoPlayingVideos.forEach(pauseManagedVideo);
     autoPlayingVideos.clear();
     return;
@@ -4805,7 +4831,7 @@ videos.forEach((video) => {
   video.playsInline = true;
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "");
-  video.preload = "metadata";
+  video.preload = touchPlayback ? "none" : "metadata";
 
   const setVideoRatio = () => {
     if (video.videoWidth && video.videoHeight) {
