@@ -790,6 +790,7 @@ a {
   font-size: clamp(30px, 3vw, 46px);
 }
 
+.ai-feature-story { min-height: 220svh; }
 .install-feature-chapter { margin-bottom: clamp(4rem, 8vw, 8rem); }
 .install-case-card {
   --case-opacity: 1;
@@ -807,7 +808,7 @@ a {
 .install-case-card .video-card-copy h4 { font-size: clamp(1.2rem, 2vw, 1.8rem); }
 .video-grid-duo {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 1120px;
+  max-width: 1440px;
 }
 
 .video-card {
@@ -3838,15 +3839,21 @@ img {
           </p>
         </div>
 
-        <article class="video-card video-card-primary ai-featured-case reveal-up" data-video-motion="assembly">
-          <div class="video-card-media">
+        <article class="video-feature ai-feature-story reveal-up" data-motion="video-focus">
+          <div class="media-frame">
             <video class="ratio-video" aria-label="播放 AI 作品集重点案例" data-lazy-src="./assets/ai-portfolio.mp4" poster="./assets/ai-portfolio-poster.jpg" playsinline controls preload="none"></video>
-          </div>
-          <div class="video-card-copy">
-            <div><span>重点作品 · AI VIDEO</span><h4>AI 视觉作品集</h4><p>以动态影像展示 AI 视觉创作与产品表达，点击播放查看完整案例。</p></div>
-            <span class="ai-video-meta">高清原视频 · 约 25 MB</span>
+            <div class="feature-copy" data-motion="copy-fade">
+              <p class="eyebrow">Featured AI Motion Case</p>
+              <h3>AI 视觉作品集</h3>
+              <p>以完整动态影像呈现 AI 视觉创作与产品表达。高清原视频 · 1920 × 1080。</p>
+            </div>
+            <div class="feature-stage-label" aria-hidden="true">
+              <span>Featured AI Video</span>
+              <strong>AI 视觉作品集</strong>
+            </div>
           </div>
         </article>
+
         <article class="video-feature reveal-up" data-motion="video-focus">
           <div class="media-frame">
             <video
@@ -4900,35 +4907,29 @@ window.addEventListener("resize", requestVideoAutoPlay);
 window.addEventListener("orientationchange", requestVideoAutoPlay);
 document.addEventListener("visibilitychange", requestVideoAutoPlay);
 
-const featuredVideoStory = document.querySelector(".video-feature");
-const featuredVideo = featuredVideoStory?.querySelector("video");
+document.querySelectorAll(".video-feature").forEach((featuredVideoStory) => {
+  const featuredVideo = featuredVideoStory.querySelector("video");
+  if (!featuredVideo) return;
 
-if (featuredVideoStory && featuredVideo) {
   let featureWasVisible = false;
-
   featuredVideo.addEventListener("timeupdate", () => {
     if (featuredVideo.currentTime < 5.5 || featuredVideoStory.classList.contains("is-feature-copy-timed-out")) return;
     featuredVideoStory.classList.add("is-feature-copy-timed-out");
     requestScrollMotion();
   });
 
-  const featuredStoryObserver = new IntersectionObserver(
-    ([entry]) => {
-      const isVisible = Boolean(entry?.isIntersecting);
-
-      if (isVisible && !featureWasVisible) {
-        featuredVideoStory.classList.remove("is-feature-copy-timed-out");
-        if (featuredVideo.currentTime > 0.5) featuredVideo.currentTime = 0;
-        requestScrollMotion();
-      }
-
-      featureWasVisible = isVisible;
-    },
-    { threshold: 0.14 },
-  );
+  const featuredStoryObserver = new IntersectionObserver(([entry]) => {
+    const isVisible = Boolean(entry?.isIntersecting);
+    if (isVisible && !featureWasVisible) {
+      featuredVideoStory.classList.remove("is-feature-copy-timed-out");
+      if (featuredVideo.currentTime > 0.5) featuredVideo.currentTime = 0;
+      requestScrollMotion();
+    }
+    featureWasVisible = isVisible;
+  }, { threshold: 0.14 });
 
   featuredStoryObserver.observe(featuredVideoStory);
-}
+});
 
 const metricObserver = new IntersectionObserver(
   (entries) => {
