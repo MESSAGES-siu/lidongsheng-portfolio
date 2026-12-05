@@ -3731,6 +3731,16 @@ img {
     will-change: auto;
   }
 }
+.ai-featured-case { margin: 0 auto clamp(64px, 9vw, 132px); max-width: 1440px; }
+.ai-featured-case .video-card-media { aspect-ratio: 16 / 9; background: #101116; box-shadow: 0 0 0 1px rgba(76, 166, 255, .42), 0 28px 90px rgba(0, 62, 130, .16); }
+.ai-featured-case video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ai-featured-case .video-card-copy { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 20px 4px 0; }
+.ai-featured-case .video-card-copy > div { max-width: 760px; }
+.ai-featured-case .video-card-copy span { color: var(--accent-soft); }
+.ai-featured-case .video-card-copy h4 { margin: 8px 0 0; color: var(--white); font-size: clamp(28px, 3.4vw, 48px); }
+.ai-featured-case .video-card-copy p { margin: 10px 0 0; color: rgba(245,245,247,.62); line-height: 1.65; }
+.ai-featured-case .ai-video-meta { flex: 0 0 auto; color: rgba(245,245,247,.5); font-size: 13px; }
+@media (max-width: 700px) { .ai-featured-case .video-card-copy { display: block; } .ai-featured-case .ai-video-meta { display: block; margin-top: 12px; } }
 </style>
 </head>
   <body>
@@ -3828,6 +3838,15 @@ img {
           </p>
         </div>
 
+        <article class="video-card video-card-primary ai-featured-case reveal-up" data-video-motion="assembly">
+          <div class="video-card-media">
+            <video class="ratio-video" aria-label="播放 AI 作品集重点案例" data-lazy-src="./assets/ai-portfolio.mp4" poster="./assets/ai-portfolio-poster.jpg" playsinline controls preload="none"></video>
+          </div>
+          <div class="video-card-copy">
+            <div><span>重点作品 · AI VIDEO</span><h4>AI 视觉作品集</h4><p>以动态影像展示 AI 视觉创作与产品表达，点击播放查看完整案例。</p></div>
+            <span class="ai-video-meta">高清原视频 · 约 25 MB</span>
+          </div>
+        </article>
         <article class="video-feature reveal-up" data-motion="video-focus">
           <div class="media-frame">
             <video
