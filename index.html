@@ -5740,12 +5740,34 @@ window.addEventListener("pagehide", () => {
   document.getElementById("__standalone_loading")?.remove();
   window.__standaloneReady = true;
 })().catch((error) => {
-  console.error("Standalone portfolio failed to initialize", error);
-  const loading = document.getElementById("__standalone_loading");
-  if (loading) {
-    loading.dataset.error = "true";
-    loading.textContent = "离线作品集载入失败，请使用最新版 Chrome、Edge 或 Safari 重试。";
-  }
+  console.error("Standalone portfolio failed to initialize; applying direct-asset fallback", error);
+  const assetUrls = new Map([...document.querySelectorAll("script[data-embedded-asset]")]
+    .map((node) => [node.dataset.token, node.dataset.url]).filter(([token, url]) => token && url));
+  const resolveTokens = (value) => value.replace(/__ASSET_a\d{3}__/g, (token) => assetUrls.get(token) || token);
+  const style = document.getElementById("__standalone_styles");
+  if (style) style.textContent = resolveTokens(style.textContent);
+  document.querySelectorAll("*").forEach((element) => {
+    element.getAttributeNames().forEach((name) => {
+      const value = element.getAttribute(name);
+      if (value?.includes("__ASSET_")) element.setAttribute(name, resolveTokens(value));
+    });
+    element.classList.add("is-visible");
+  });
+  document.querySelectorAll("img[data-embedded-src]").forEach((image) => {
+    const url = assetUrls.get(image.dataset.embeddedSrc); if (url) image.src = url;
+    image.removeAttribute("data-embedded-src");
+  });
+  document.querySelectorAll("video[data-embedded-poster]").forEach((video) => {
+    const url = assetUrls.get(video.dataset.embeddedPoster); if (url) video.poster = url;
+    video.removeAttribute("data-embedded-poster");
+  });
+  document.querySelectorAll("video[data-embedded-src]").forEach((video) => {
+    const url = assetUrls.get(video.dataset.embeddedSrc); if (url) video.dataset.lazySrc = url;
+    video.removeAttribute("data-embedded-src");
+  });
+  document.documentElement.classList.add("standalone-ready");
+  document.getElementById("__standalone_loading")?.remove();
+  window.__standaloneReady = true;
 });
 </script>
 
