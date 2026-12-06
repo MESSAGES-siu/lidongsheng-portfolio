@@ -791,10 +791,12 @@ a {
 }
 
 .ai-feature-story { min-height: 220svh; }
-.ai-feature-story .ai-video-controls { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(58px, 7vh, 78px); z-index: 5; display: flex; gap: 8px; }
-.ai-feature-story .ai-video-controls button { min-height: 42px; padding: 0 15px; border: 1px solid rgba(255,255,255,.36); border-radius: 999px; color: #fff; background: rgba(8,10,14,.72); font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; backdrop-filter: blur(12px); cursor: pointer; }
+.ai-feature-story .media-frame { position: sticky; isolation: isolate; }
+.ai-feature-story .media-frame video { position: relative; z-index: 0; }
+.ai-feature-story .ai-video-controls { position: absolute; top: clamp(16px, 2.4vh, 30px); right: clamp(16px, 3vw, 40px); bottom: auto; z-index: 20; display: flex; gap: 8px; opacity: 1; visibility: visible; pointer-events: auto; }
+.ai-feature-story .ai-video-controls button { min-height: 42px; padding: 0 15px; border: 1px solid rgba(255,255,255,.52); border-radius: 999px; color: #fff; background: rgba(8,10,14,.9); font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; box-shadow: 0 4px 18px rgba(0,0,0,.3); backdrop-filter: blur(12px); cursor: pointer; }
 .ai-feature-story .ai-video-controls button:hover, .ai-feature-story .ai-video-controls button:focus-visible { background: #087cff; outline: none; }
-@media (max-width: 700px) { .ai-feature-story .ai-video-controls { right: 12px; bottom: 12px; } .ai-feature-story .ai-video-controls button { min-height: 38px; padding: 0 11px; font-size: 12px; } }
+@media (max-width: 700px) { .ai-feature-story .ai-video-controls { top: 12px; right: 12px; gap: 6px; } .ai-feature-story .ai-video-controls button { min-height: 38px; padding: 0 11px; font-size: 12px; } }
 .install-feature-chapter { margin-bottom: clamp(4rem, 8vw, 8rem); }
 .install-case-card {
   --case-opacity: 1;
