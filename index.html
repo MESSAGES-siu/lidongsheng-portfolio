@@ -178,7 +178,7 @@ a {
 
 .hero-base {
   z-index: -4;
-  background-image: url("__ASSET_a016__");
+  background-image: url("./assets/a016.webp");
   filter: brightness(0.78) contrast(1.08);
 }
 
@@ -186,7 +186,7 @@ a {
   --spot-x: 50%;
   --spot-y: 50%;
   z-index: -3;
-  background-image: url("__ASSET_a017__");
+  background-image: url("./assets/a017.webp");
   filter: brightness(1.32) contrast(1.12) saturate(1.08);
   mask-image: radial-gradient(
     circle 360px at var(--spot-x) var(--spot-y),
@@ -3853,11 +3853,14 @@ video:fullscreen { object-fit: contain !important; }
 
         <article class="video-feature ai-feature-story reveal-up" data-motion="video-focus">
           <div class="media-frame">
-            <video class="auto-video ratio-video" aria-label="播放 AI 作品集重点案例" src="./assets/ai-portfolio.mp4" poster="./assets/ai-portfolio-poster.jpg" muted loop playsinline controls preload="none"></video>
+            <video class="auto-video ratio-video" aria-label="播放 AI 作品集重点案例" data-poster="./assets/ai-portfolio-poster.jpg" muted loop playsinline controls preload="none">
+              <source media="(pointer: coarse), (max-width: 1180px)" src="./assets/ai-portfolio-mobile.mp4" type="video/mp4">
+              <source src="./assets/ai-portfolio.mp4" type="video/mp4">
+            </video>
             <div class="feature-copy" data-motion="copy-fade">
               <p class="eyebrow">Featured AI Motion Case</p>
               <h3>AI 视觉作品集</h3>
-              <p>以完整动态影像呈现 AI 视觉创作与产品表达。高清原视频 · 1920 × 1080。</p>
+              <p>以完整动态影像呈现 AI 视觉创作与产品表达。桌面版 1080p，移动版 720p。</p>
             </div>
             <div class="feature-stage-label" aria-hidden="true">
               <span>Featured AI Video</span>
@@ -3872,7 +3875,7 @@ video:fullscreen { object-fit: contain !important; }
               class="auto-video ratio-video"
               aria-label="播放家具收纳结构动画"
               src="./assets/a040.mp4"
-              poster="./assets/a033.webp"
+              data-poster="./assets/a033.webp"
               muted
               loop
               playsinline
@@ -3903,13 +3906,13 @@ video:fullscreen { object-fit: contain !important; }
             <div class="video-grid video-grid-duo install-case-grid">
               <article class="video-card install-case-card reveal-up" data-video-motion="assembly">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放安装动画案例一" src="./assets/install-case-01.mp4" muted loop playsinline controls preload="none" poster="./assets/install-case-01.jpg"></video>
+                  <video class="ratio-video" aria-label="播放安装动画案例一" src="./assets/install-case-01.mp4" muted loop playsinline controls preload="none" data-poster="./assets/install-case-01.jpg"></video>
                 </div>
                 <div class="video-card-copy"><span>重点案例 · 01 · 720P 高清压缩，加载更流畅</span><h4>产品安装动画 01</h4></div>
               </article>
               <article class="video-card install-case-card reveal-up" data-video-motion="assembly">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放安装动画案例二" src="./assets/install-case-02.mp4" muted loop playsinline controls preload="none" poster="./assets/install-case-02.jpg"></video>
+                  <video class="ratio-video" aria-label="播放安装动画案例二" src="./assets/install-case-02.mp4" muted loop playsinline controls preload="none" data-poster="./assets/install-case-02.jpg"></video>
                 </div>
                 <div class="video-card-copy"><span>重点案例 · 02 · 720P 高清压缩，加载更流畅</span><h4>产品安装动画 02</h4></div>
               </article>
@@ -3926,7 +3929,7 @@ video:fullscreen { object-fit: contain !important; }
             <div class="video-grid video-grid-editorial">
               <article class="video-card video-card-primary reveal-up" style="--i: 2" data-video-motion="aperture">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放空调产品动态视觉" src="./assets/a044.mp4" muted loop playsinline controls preload="none" poster="./assets/a044.jpg"></video>
+                  <video class="ratio-video" aria-label="播放空调产品动态视觉" src="./assets/a044.mp4" muted loop playsinline controls preload="none" data-poster="./assets/a044.jpg"></video>
                 </div>
                 <div class="video-card-copy">
                   <span>工作案例 · 01</span>
@@ -3935,7 +3938,7 @@ video:fullscreen { object-fit: contain !important; }
               </article>
               <article class="video-card video-card-secondary reveal-up" style="--i: 0" data-video-motion="cinema-pan">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放冰箱产品视频" src="./assets/a045.mp4" muted loop playsinline controls preload="none" poster="./assets/a045.jpg"></video>
+                  <video class="ratio-video" aria-label="播放冰箱产品视频" src="./assets/a045.mp4" muted loop playsinline controls preload="none" data-poster="./assets/a045.jpg"></video>
                 </div>
                 <div class="video-card-copy">
                   <span>工作案例 · 02</span>
@@ -3948,7 +3951,7 @@ video:fullscreen { object-fit: contain !important; }
                     class="ratio-video"
                     aria-label="播放除湿机视频"
                     src="./assets/a046.mp4"
-                    poster="./assets/a037.webp"
+                    data-poster="./assets/a037.webp"
                     muted
                     loop
                     playsinline
@@ -3979,7 +3982,7 @@ video:fullscreen { object-fit: contain !important; }
                     class="ratio-video"
                     aria-label="播放家具生长动画"
                     src="./assets/a042.mp4"
-                    poster="./assets/a035.webp"
+                    data-poster="./assets/a035.webp"
                     muted
                     loop
                     playsinline
@@ -3998,7 +4001,7 @@ video:fullscreen { object-fit: contain !important; }
                     class="ratio-video"
                     aria-label="播放产品安装动画"
                     src="./assets/a043.mp4"
-                    poster="./assets/a036.webp"
+                    data-poster="./assets/a036.webp"
                     muted
                     loop
                     playsinline
@@ -4017,7 +4020,7 @@ video:fullscreen { object-fit: contain !important; }
                     class="ratio-video"
                     aria-label="播放家具动画 02"
                     src="./assets/a041.mp4"
-                    poster="./assets/a034.webp"
+                    data-poster="./assets/a034.webp"
                     muted
                     loop
                     playsinline
@@ -4044,7 +4047,7 @@ video:fullscreen { object-fit: contain !important; }
             <div class="video-grid video-grid-duo">
               <article class="video-card reveal-up" style="--i: 6" data-video-motion="particle-left">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放粒子案例 01" src="./assets/a038.mp4" muted loop playsinline controls preload="none" poster="./assets/a038.jpg"></video>
+                  <video class="ratio-video" aria-label="播放粒子案例 01" src="./assets/a038.mp4" muted loop playsinline controls preload="none" data-poster="./assets/a038.jpg"></video>
                 </div>
                 <div class="video-card-copy">
                   <span>粒子视觉 · 07</span>
@@ -4057,7 +4060,7 @@ video:fullscreen { object-fit: contain !important; }
                     class="ratio-video"
                     aria-label="播放粒子案例 02"
                     src="./assets/a039.mp4"
-                    poster="./assets/a032.webp"
+                    data-poster="./assets/a032.webp"
                     muted
                     loop
                     playsinline
@@ -4103,10 +4106,10 @@ video:fullscreen { object-fit: contain !important; }
               </div>
               <div class="story-stage ergonomic-stage">
                 <figure class="ergonomic-layer ergonomic-color-layer">
-                  <img data-embedded-src="__ASSET_a031__" alt="人体工学椅正反面材质渲染" loading="lazy" decoding="async" />
+                  <img src="./assets/a031.webp" alt="人体工学椅正反面材质渲染" loading="lazy" decoding="async" />
                 </figure>
                 <figure class="ergonomic-layer ergonomic-clay-layer">
-                  <img data-embedded-src="__ASSET_a030__" alt="人体工学椅正反面白模渲染" loading="lazy" decoding="async" />
+                  <img src="./assets/a030.webp" alt="人体工学椅正反面白模渲染" loading="lazy" decoding="async" />
                 </figure>
                 <span class="ergo-stage-label" aria-hidden="true">Full view</span>
               </div>
@@ -4127,10 +4130,10 @@ video:fullscreen { object-fit: contain !important; }
               </div>
               <div class="story-stage heatgun-stage">
                 <figure class="heatgun-layer heatgun-clay-layer">
-                  <img data-embedded-src="__ASSET_a028__" alt="热风枪白模结构渲染" loading="lazy" decoding="async" />
+                  <img src="./assets/a028.webp" alt="热风枪白模结构渲染" loading="lazy" decoding="async" />
                 </figure>
                 <figure class="heatgun-layer heatgun-color-layer">
-                  <img data-embedded-src="__ASSET_a029__" alt="蓝黑配色热风枪材质渲染" loading="lazy" decoding="async" />
+                  <img src="./assets/a029.webp" alt="蓝黑配色热风枪材质渲染" loading="lazy" decoding="async" />
                 </figure>
                 <span class="heatgun-scan-label" aria-hidden="true">Material scan</span>
               </div>
@@ -4150,11 +4153,11 @@ video:fullscreen { object-fit: contain !important; }
               </div>
               <div class="story-stage office-stage">
                 <figure class="office-layer office-light-layer">
-                  <img data-embedded-src="__ASSET_a025__" alt="浅色办公椅三维模型" loading="lazy" decoding="async" />
+                  <img src="./assets/a025.webp" alt="浅色办公椅三维模型" loading="lazy" decoding="async" />
                   <figcaption>Light structure</figcaption>
                 </figure>
                 <figure class="office-layer office-dark-layer">
-                  <img data-embedded-src="__ASSET_a024__" alt="深色办公椅材质模型" loading="lazy" decoding="async" />
+                  <img src="./assets/a024.webp" alt="深色办公椅材质模型" loading="lazy" decoding="async" />
                   <figcaption>Dark material</figcaption>
                 </figure>
                 <span class="office-divider" aria-hidden="true"></span>
@@ -4172,11 +4175,11 @@ video:fullscreen { object-fit: contain !important; }
               <div class="lounge-viewport" aria-label="休闲椅材质与灰模横向对照">
                 <div class="lounge-track">
                   <figure class="lounge-panel lounge-color-panel">
-                    <img data-embedded-src="__ASSET_a027__" alt="休闲椅彩色材质渲染" loading="lazy" decoding="async" />
+                    <img src="./assets/a027.webp" alt="休闲椅彩色材质渲染" loading="lazy" decoding="async" />
                     <figcaption><span>Material</span><strong>布料、褶皱与坐感</strong></figcaption>
                   </figure>
                   <figure class="lounge-panel lounge-clay-panel">
-                    <img data-embedded-src="__ASSET_a026__" alt="休闲椅灰模光影渲染" loading="lazy" decoding="async" />
+                    <img src="./assets/a026.webp" alt="休闲椅灰模光影渲染" loading="lazy" decoding="async" />
                     <figcaption><span>Form</span><strong>拿掉材质，只看体块</strong></figcaption>
                   </figure>
                 </div>
@@ -4193,13 +4196,13 @@ video:fullscreen { object-fit: contain !important; }
             <p>保留完整室内环境，不强行去背景，让产品比例、场景氛围和电商使用场景一起呈现。</p>
           </div>
           <figure class="scene-image scene-primary">
-            <img data-embedded-src="__ASSET_a022__" alt="休闲椅室内渲染场景 1" />
+            <img loading="lazy" decoding="async" src="./assets/a022.webp" alt="休闲椅室内渲染场景 1" />
           </figure>
           <figure class="scene-image scene-secondary">
-            <img data-embedded-src="__ASSET_a023__" alt="休闲椅室内渲染场景 2" />
+            <img loading="lazy" decoding="async" src="./assets/a023.webp" alt="休闲椅室内渲染场景 2" />
           </figure>
           <figure class="scene-image scene-lineup">
-            <img data-embedded-src="__ASSET_a021__" alt="休闲椅三色产品阵列" />
+            <img loading="lazy" decoding="async" src="./assets/a021.webp" alt="休闲椅三色产品阵列" />
           </figure>
         </div>
 
@@ -4218,15 +4221,15 @@ video:fullscreen { object-fit: contain !important; }
               </div>
               <div class="story-stage blowdryer-stage" aria-label="吹风机三阶段制作展示">
                 <figure class="blowdryer-layer blowdryer-product-layer">
-                  <img data-embedded-src="__ASSET_a018__" alt="吹风机产品去背景渲染" loading="lazy" decoding="async" />
+                  <img src="./assets/a018.webp" alt="吹风机产品去背景渲染" loading="lazy" decoding="async" />
                   <figcaption>Product form</figcaption>
                 </figure>
                 <figure class="blowdryer-layer blowdryer-model-layer">
-                  <img data-embedded-src="__ASSET_a019__" alt="吹风机白模建模界面" loading="lazy" decoding="async" />
+                  <img src="./assets/a019.webp" alt="吹风机白模建模界面" loading="lazy" decoding="async" />
                   <figcaption>Structure first</figcaption>
                 </figure>
                 <figure class="blowdryer-layer blowdryer-render-layer">
-                  <img data-embedded-src="__ASSET_a020__" alt="吹风机最终渲染图" loading="lazy" decoding="async" />
+                  <img src="./assets/a020.webp" alt="吹风机最终渲染图" loading="lazy" decoding="async" />
                   <figcaption>Final render</figcaption>
                 </figure>
               </div>
@@ -4257,32 +4260,32 @@ video:fullscreen { object-fit: contain !important; }
           <div class="commerce-opener">
             <div class="commerce-opener-grid">
               <div class="commerce-main-stack">
-                <button class="commerce-main-card" type="button" data-preview-data-embedded-src="__ASSET_a008__" data-preview-alt="便携蒸汽清洁产品主视觉">
-                  <img data-embedded-src="__ASSET_a008__" alt="便携蒸汽清洁产品主视觉" data-gallery-main />
+                <button class="commerce-main-card" type="button" data-preview-src="./assets/a008.webp" data-preview-alt="便携蒸汽清洁产品主视觉">
+                  <img loading="lazy" decoding="async" src="./assets/a008.webp" alt="便携蒸汽清洁产品主视觉" data-gallery-main />
                   <span>点击放大查看</span>
                 </button>
                 <div class="commerce-overview" aria-label="便携蒸汽清洁产品整套 8 张缩略总览">
                   <span class="commerce-overview-label">整套 8 张</span>
                   <div class="commerce-overview-strip">
-                    <button class="commerce-overview-thumb is-active" type="button" aria-label="查看便携蒸汽清洁产品第 1 张" data-gallery-data-embedded-src="__ASSET_a008__" data-gallery-alt="便携蒸汽清洁产品主视觉"><img data-embedded-src="__ASSET_a008__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 2 张" data-gallery-data-embedded-src="__ASSET_a009__" data-gallery-alt="轻便手持卖点图"><img data-embedded-src="__ASSET_a009__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 3 张" data-gallery-data-embedded-src="__ASSET_a010__" data-gallery-alt="多场景用途图"><img data-embedded-src="__ASSET_a010__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 4 张" data-gallery-data-embedded-src="__ASSET_a011__" data-gallery-alt="水箱容量信息图"><img data-embedded-src="__ASSET_a011__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 5 张" data-gallery-data-embedded-src="__ASSET_a012__" data-gallery-alt="长管清洁延展图"><img data-embedded-src="__ASSET_a012__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 6 张" data-gallery-data-embedded-src="__ASSET_a013__" data-gallery-alt="高温蒸汽深度清洁图"><img data-embedded-src="__ASSET_a013__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 7 张" data-gallery-data-embedded-src="__ASSET_a014__" data-gallery-alt="便携设计和配件图"><img data-embedded-src="__ASSET_a014__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 8 张" data-gallery-data-embedded-src="__ASSET_a015__" data-gallery-alt="多用途场景图"><img data-embedded-src="__ASSET_a015__" alt="" /></button>
+                    <button class="commerce-overview-thumb is-active" type="button" aria-label="查看便携蒸汽清洁产品第 1 张" data-gallery-src="./assets/a008.webp" data-gallery-alt="便携蒸汽清洁产品主视觉"><img loading="lazy" decoding="async" src="./assets/a008.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 2 张" data-gallery-src="./assets/a009.webp" data-gallery-alt="轻便手持卖点图"><img loading="lazy" decoding="async" src="./assets/a009.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 3 张" data-gallery-src="./assets/a010.webp" data-gallery-alt="多场景用途图"><img loading="lazy" decoding="async" src="./assets/a010.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 4 张" data-gallery-src="./assets/a011.webp" data-gallery-alt="水箱容量信息图"><img loading="lazy" decoding="async" src="./assets/a011.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 5 张" data-gallery-src="./assets/a012.webp" data-gallery-alt="长管清洁延展图"><img loading="lazy" decoding="async" src="./assets/a012.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 6 张" data-gallery-src="./assets/a013.webp" data-gallery-alt="高温蒸汽深度清洁图"><img loading="lazy" decoding="async" src="./assets/a013.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 7 张" data-gallery-src="./assets/a014.webp" data-gallery-alt="便携设计和配件图"><img loading="lazy" decoding="async" src="./assets/a014.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看便携蒸汽清洁产品第 8 张" data-gallery-src="./assets/a015.webp" data-gallery-alt="多用途场景图"><img loading="lazy" decoding="async" src="./assets/a015.webp" alt="" /></button>
                   </div>
                 </div>
               </div>
               <div class="commerce-thumb-grid" aria-label="便携蒸汽清洁产品缩略图">
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a009__" data-gallery-alt="轻便手持卖点图"><img data-embedded-src="__ASSET_a009__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a010__" data-gallery-alt="多场景用途图"><img data-embedded-src="__ASSET_a010__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a011__" data-gallery-alt="水箱容量信息图"><img data-embedded-src="__ASSET_a011__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a012__" data-gallery-alt="长管清洁延展图"><img data-embedded-src="__ASSET_a012__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a013__" data-gallery-alt="高温蒸汽深度清洁图"><img data-embedded-src="__ASSET_a013__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a014__" data-gallery-alt="便携设计和配件图"><img data-embedded-src="__ASSET_a014__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a015__" data-gallery-alt="多用途场景图"><img data-embedded-src="__ASSET_a015__" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a009.webp" data-gallery-alt="轻便手持卖点图"><img loading="lazy" decoding="async" src="./assets/a009.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a010.webp" data-gallery-alt="多场景用途图"><img loading="lazy" decoding="async" src="./assets/a010.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a011.webp" data-gallery-alt="水箱容量信息图"><img loading="lazy" decoding="async" src="./assets/a011.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a012.webp" data-gallery-alt="长管清洁延展图"><img loading="lazy" decoding="async" src="./assets/a012.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a013.webp" data-gallery-alt="高温蒸汽深度清洁图"><img loading="lazy" decoding="async" src="./assets/a013.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a014.webp" data-gallery-alt="便携设计和配件图"><img loading="lazy" decoding="async" src="./assets/a014.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a015.webp" data-gallery-alt="多用途场景图"><img loading="lazy" decoding="async" src="./assets/a015.webp" alt="" /></button>
               </div>
             </div>
           </div>
@@ -4299,32 +4302,32 @@ video:fullscreen { object-fit: contain !important; }
           <div class="commerce-opener">
             <div class="commerce-opener-grid">
               <div class="commerce-main-stack">
-                <button class="commerce-main-card" type="button" data-preview-data-embedded-src="__ASSET_a000__" data-preview-alt="太阳能户外灯产品主视觉">
-                  <img data-embedded-src="__ASSET_a000__" alt="太阳能户外灯产品主视觉" data-gallery-main />
+                <button class="commerce-main-card" type="button" data-preview-src="./assets/a000.webp" data-preview-alt="太阳能户外灯产品主视觉">
+                  <img loading="lazy" decoding="async" src="./assets/a000.webp" alt="太阳能户外灯产品主视觉" data-gallery-main />
                   <span>点击放大查看</span>
                 </button>
                 <div class="commerce-overview" aria-label="太阳能户外灯产品整套 8 张缩略总览">
                   <span class="commerce-overview-label">整套 8 张</span>
                   <div class="commerce-overview-strip">
-                    <button class="commerce-overview-thumb is-active" type="button" aria-label="查看太阳能户外灯产品第 1 张" data-gallery-data-embedded-src="__ASSET_a000__" data-gallery-alt="太阳能户外灯产品主视觉"><img data-embedded-src="__ASSET_a000__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 2 张" data-gallery-data-embedded-src="__ASSET_a001__" data-gallery-alt="安装说明图"><img data-embedded-src="__ASSET_a001__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 3 张" data-gallery-data-embedded-src="__ASSET_a002__" data-gallery-alt="暖光场景图"><img data-embedded-src="__ASSET_a002__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 4 张" data-gallery-data-embedded-src="__ASSET_a003__" data-gallery-alt="产品尺寸图"><img data-embedded-src="__ASSET_a003__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 5 张" data-gallery-data-embedded-src="__ASSET_a004__" data-gallery-alt="轻巧卖点图"><img data-embedded-src="__ASSET_a004__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 6 张" data-gallery-data-embedded-src="__ASSET_a005__" data-gallery-alt="安装场景图"><img data-embedded-src="__ASSET_a005__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 7 张" data-gallery-data-embedded-src="__ASSET_a006__" data-gallery-alt="昼夜对比图"><img data-embedded-src="__ASSET_a006__" alt="" /></button>
-                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 8 张" data-gallery-data-embedded-src="__ASSET_a007__" data-gallery-alt="家庭户外氛围图"><img data-embedded-src="__ASSET_a007__" alt="" /></button>
+                    <button class="commerce-overview-thumb is-active" type="button" aria-label="查看太阳能户外灯产品第 1 张" data-gallery-src="./assets/a000.webp" data-gallery-alt="太阳能户外灯产品主视觉"><img loading="lazy" decoding="async" src="./assets/a000.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 2 张" data-gallery-src="./assets/a001.webp" data-gallery-alt="安装说明图"><img loading="lazy" decoding="async" src="./assets/a001.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 3 张" data-gallery-src="./assets/a002.webp" data-gallery-alt="暖光场景图"><img loading="lazy" decoding="async" src="./assets/a002.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 4 张" data-gallery-src="./assets/a003.webp" data-gallery-alt="产品尺寸图"><img loading="lazy" decoding="async" src="./assets/a003.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 5 张" data-gallery-src="./assets/a004.webp" data-gallery-alt="轻巧卖点图"><img loading="lazy" decoding="async" src="./assets/a004.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 6 张" data-gallery-src="./assets/a005.webp" data-gallery-alt="安装场景图"><img loading="lazy" decoding="async" src="./assets/a005.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 7 张" data-gallery-src="./assets/a006.webp" data-gallery-alt="昼夜对比图"><img loading="lazy" decoding="async" src="./assets/a006.webp" alt="" /></button>
+                    <button class="commerce-overview-thumb" type="button" aria-label="查看太阳能户外灯产品第 8 张" data-gallery-src="./assets/a007.webp" data-gallery-alt="家庭户外氛围图"><img loading="lazy" decoding="async" src="./assets/a007.webp" alt="" /></button>
                   </div>
                 </div>
               </div>
               <div class="commerce-thumb-grid" aria-label="太阳能户外灯产品缩略图">
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a001__" data-gallery-alt="安装说明图"><img data-embedded-src="__ASSET_a001__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a002__" data-gallery-alt="暖光场景图"><img data-embedded-src="__ASSET_a002__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a003__" data-gallery-alt="产品尺寸图"><img data-embedded-src="__ASSET_a003__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a004__" data-gallery-alt="轻巧卖点图"><img data-embedded-src="__ASSET_a004__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a005__" data-gallery-alt="安装场景图"><img data-embedded-src="__ASSET_a005__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a006__" data-gallery-alt="昼夜对比图"><img data-embedded-src="__ASSET_a006__" alt="" /></button>
-                <button class="commerce-thumb" type="button" data-gallery-data-embedded-src="__ASSET_a007__" data-gallery-alt="家庭户外氛围图"><img data-embedded-src="__ASSET_a007__" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a001.webp" data-gallery-alt="安装说明图"><img loading="lazy" decoding="async" src="./assets/a001.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a002.webp" data-gallery-alt="暖光场景图"><img loading="lazy" decoding="async" src="./assets/a002.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a003.webp" data-gallery-alt="产品尺寸图"><img loading="lazy" decoding="async" src="./assets/a003.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a004.webp" data-gallery-alt="轻巧卖点图"><img loading="lazy" decoding="async" src="./assets/a004.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a005.webp" data-gallery-alt="安装场景图"><img loading="lazy" decoding="async" src="./assets/a005.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a006.webp" data-gallery-alt="昼夜对比图"><img loading="lazy" decoding="async" src="./assets/a006.webp" alt="" /></button>
+                <button class="commerce-thumb" type="button" data-gallery-src="./assets/a007.webp" data-gallery-alt="家庭户外氛围图"><img loading="lazy" decoding="async" src="./assets/a007.webp" alt="" /></button>
               </div>
             </div>
           </div>
@@ -4355,174 +4358,51 @@ video:fullscreen { object-fit: contain !important; }
 
     <div class="preview-lightbox" hidden aria-hidden="true">
       <button class="lightbox-close" type="button" aria-label="关闭预览">关闭</button>
-      <img alt="" />
+      <img loading="lazy" decoding="async" alt="" />
     </div>
 
 <!-- Embedded assets: each payload appears exactly once. -->
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a000__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="126052" data-sha256="98afe729e4897efa847448f1d2a482062b735c4adb647ca477cecc43ff5dd196" data-url="./assets/a000.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a001__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="100766" data-sha256="b57ff33c195bddd03816ea676c2a5b6e4598a84661ba24265ad5bd9e121046a6" data-url="./assets/a001.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a002__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="195498" data-sha256="7d59542198fc6d4bddec4ae9554bef47be8d1fabe4873eb4c8900f008852744a" data-url="./assets/a002.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a003__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="58592" data-sha256="12cf21a346b8ef8c9dd484e6f43f5272e0a44870a54504353bd18d868d7a8d0e" data-url="./assets/a003.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a004__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="40898" data-sha256="31287c68fc4842bb6d947db1fcbd98ed79684362860ab9bc29c83c3fe4c4a423" data-url="./assets/a004.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a005__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="124964" data-sha256="70c9ea3ce6d2abc7b018545fbcf9e2318032192ffa0ee6a8b1a0b59cd5e80d9b" data-url="./assets/a005.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a006__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="139276" data-sha256="bde88f67e6d23737013410ccd12c126c3c24135744a7bb20caa7cada3881b282" data-url="./assets/a006.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a007__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="126466" data-sha256="327883654cd6cf51bc7e157e2e6ff3a6d5ccc1cb5c47631613583ed4f6e3967a" data-url="./assets/a007.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a008__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="110798" data-sha256="8ea544f906a286a46076c153fb7ff148c9b0ec6b03ce8216d6ee1cc7fdda9831" data-url="./assets/a008.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a009__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="107398" data-sha256="c12deab6cfdef97e52bfd846cfe1a160aac83644c5e0ead52c60e71aec4a4d96" data-url="./assets/a009.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a010__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="141616" data-sha256="0a5322a35db095bf6abc9b7fd70e90e608f0a2084f388be0fd9eb6d05d30669c" data-url="./assets/a010.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a011__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="233020" data-sha256="11db0f7eb4b437afdc71c1e8214528d9ce8f087cad757a261cb0872df7254a08" data-url="./assets/a011.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a012__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="166500" data-sha256="0d126a6bc93059b298f6c608bb367518e481887fdc4970c1c9c456b3fa7d83f0" data-url="./assets/a012.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a013__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="133710" data-sha256="ec0d711c48acb1aef070bb5a5f4f447389fb286966164ae5db1fa3e251121437" data-url="./assets/a013.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a014__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="164826" data-sha256="f9054d11e1160eb36583f62cbef7f708d3023abc0df13b0b8922c0c843081c45" data-url="./assets/a014.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a015__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="182862" data-sha256="4f48879c3bf0c37d88a67d72c0938007ec7ff797b66b57350a1aa56a1f480b1c" data-url="./assets/a015.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a016__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="814" data-bytes="84610" data-sha256="5fe616e66808d930753c911a18815ed216fcaa7792c6ca2937c623fcbd75b6f7" data-url="./assets/a016.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a017__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="814" data-bytes="124064" data-sha256="d7e76feb0dcafa89688988a2c64cf18fa5ab31766ea88407d59f82472d78b5e0" data-url="./assets/a017.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a018__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1080" data-bytes="72124" data-sha256="63d1cad60fb4625bee447b764797359feffb5509f493b2b2a1d52725ac447e04" data-url="./assets/a018.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a019__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="784" data-bytes="39892" data-sha256="4e81ed79a11d2fc060e889b7edf1f2f1d66938a4e03438ac016ce15843b826f5" data-url="./assets/a019.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a020__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1080" data-bytes="19014" data-sha256="9cad85e476f90082e8932df68b18ca8d8c55c97338227a2f343339eaa8dffb53" data-url="./assets/a020.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a021__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="810" data-bytes="25784" data-sha256="7d1e6e9e5a93e46ce37a273b9a14fc7fb2ac9b97b57e3faf6254a94237ce4b2f" data-url="./assets/a021.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a022__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="810" data-bytes="158446" data-sha256="e33b242c5d1bc177572fcf42df6861f3505a52231d359c66e837a177c2e3cbe1" data-url="./assets/a022.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a023__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="810" data-bytes="159466" data-sha256="9910433e15c921852d8ffde2584c7711305c44c88ea7c3701896c4ab8c6eafeb" data-url="./assets/a023.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a024__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="82068" data-sha256="214413b00a1c1ec382f9399a9f6738a247e29938a62449180eb53d1c58d46b15" data-url="./assets/a024.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a025__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1440" data-bytes="70606" data-sha256="778628feec43c52bbfdcea121196fcaeb2db65d6420ff2cb695b5aee56a0cb50" data-url="./assets/a025.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a026__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1080" data-bytes="19452" data-sha256="7e60996667f6286ab7aa0538d9c8433ba6ecd760f5ca3b5ad7d6f2aa1c5362e4" data-url="./assets/a026.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a027__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1080" data-bytes="63564" data-sha256="3ab524071d42552a585fd157bbe0ee8c0f09f857983ff9d37ab396f1c018922b" data-url="./assets/a027.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a028__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1198" data-bytes="24226" data-sha256="1676999572141201c74f42e0e71167d5c7d5e3bd238cda2f895553ec24e36689" data-url="./assets/a028.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a029__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="1199" data-bytes="35966" data-sha256="544b6066919398de5dd023dd2bd513c281d12024271c3d2fea6a644fe56c9783" data-url="./assets/a029.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a030__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="810" data-bytes="23122" data-sha256="c93b664abc4ca4bf9187154a781febe997e8610f4914206a2179bb9539f21715" data-url="./assets/a030.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a031__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="810" data-bytes="67154" data-sha256="4f49c3ee9d4f05021902598d6b5d2c6e0e24bd7cf74a6d0bb3aa87bc801756a4" data-url="./assets/a031.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a032__" data-mime="image/webp" data-kind="image" data-width="1280" data-height="1280" data-bytes="328242" data-sha256="fadd774e9da994c04f86b32fecb580c6762bae71b585aef2914aed9364071a11" data-url="./assets/a032.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a033__" data-mime="image/webp" data-kind="image" data-width="1440" data-height="720" data-bytes="18548" data-sha256="1653a5cd6d509c98fc72be2d67c4c19e9345391dd1b062d6326bd5a544b1774a" data-url="./assets/a033.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a034__" data-mime="image/webp" data-kind="image" data-width="1280" data-height="960" data-bytes="25992" data-sha256="9b3a8917e53af79cf73d9a115e0f00cc9b6a0f01df31e147ae3ac0bf217f5092" data-url="./assets/a034.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a035__" data-mime="image/webp" data-kind="image" data-width="1280" data-height="800" data-bytes="69456" data-sha256="9ec9bf49dc72249de31ba2cb3e01a8f1e1cd67433188bc06a35695ec2cfe3774" data-url="./assets/a035.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a036__" data-mime="image/webp" data-kind="image" data-width="1280" data-height="720" data-bytes="11526" data-sha256="1c25101a35f42e8cf850fbddebd43ffa99e3ea4b13f76d160f31002a10b4461c" data-url="./assets/a036.webp"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a037__" data-mime="image/webp" data-kind="image" data-width="1280" data-height="720" data-bytes="8308" data-sha256="56ee0605e3bd69ebf889f6bb8b86e2c05e50fc12f15c2c268eb0690160474106" data-url="./assets/a037.webp"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <script>
 (async () => {
-  {
-    const __saPayloads = [...document.querySelectorAll("script[data-embedded-asset]")];
-    const __saMetaFromNode = (node) => ({
-      node,
-      mime: node.dataset.mime,
-      kind: node.dataset.kind,
-      width: Number(node.dataset.width || 0),
-      height: Number(node.dataset.height || 0),
-      sha256: node.dataset.sha256,
-      bytes: Number(node.dataset.bytes || 0),
-      url: node.dataset.url || "",
-    });
-    const __saMeta = new Map(__saPayloads.map((node) => [node.dataset.token, __saMetaFromNode(node)]));
-    const __saGetMeta = async (token) => {
-      if (__saMeta.has(token)) return __saMeta.get(token);
-      let node = document.querySelector(`script[data-token="${token}"]`);
-      if (!node && document.readyState === "loading") {
-        await new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
-        node = document.querySelector(`script[data-token="${token}"]`);
-      }
-      if (!node) throw new Error("Unknown embedded asset: " + token);
-      const meta = __saMetaFromNode(node);
-      __saMeta.set(token, meta);
-      return meta;
-    };
-    const __saUrls = new Map();
-    const __saPromises = new Map();
-    const __saTokenPattern = /__ASSET_a\d{3}__/g;
-    const __saYield = () => new Promise((resolve) => requestAnimationFrame(resolve));
-
-    const __saMaterialize = (token) => {
-      if (__saUrls.has(token)) return Promise.resolve(__saUrls.get(token));
-      if (__saPromises.has(token)) return __saPromises.get(token);
-
-      const promise = (async () => {
-        const meta = await __saGetMeta(token);
-        if (meta.url) {
-          __saUrls.set(token, meta.url);
-          return meta.url;
-        }
-        const base64 = meta.node.textContent.trim();
-        const chunkSize = innerWidth <= 1180 ? 256 * 1024 : 512 * 1024;
-        const parts = [];
-
-        for (let offset = 0, part = 0; offset < base64.length; offset += chunkSize, part += 1) {
-          const binary = atob(base64.slice(offset, offset + chunkSize));
-          const bytes = new Uint8Array(binary.length);
-          for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-          parts.push(bytes);
-          if (part > 0 && part % (innerWidth <= 1180 ? 2 : 4) === 0) await __saYield();
-        }
-
-        const url = URL.createObjectURL(new Blob(parts, { type: meta.mime }));
-        __saUrls.set(token, url);
-        meta.node.textContent = "";
-        meta.node.remove();
-        return url;
-      })();
-
-      __saPromises.set(token, promise);
-      return promise;
-    };
-
-    const __saImageTokens = __saPayloads
-      .filter((node) => node.dataset.kind === "image")
-      .map((node) => node.dataset.token);
-
-    for (let index = 0; index < __saImageTokens.length; index += 1) {
-      await __saMaterialize(__saImageTokens[index]);
-      if (innerWidth <= 1180 && index % 4 === 3) await __saYield();
-    }
-
-    const __saReplaceImageTokens = (value) => value.replace(__saTokenPattern, (token) => __saUrls.get(token) || token);
-    const __saStyle = document.getElementById("__standalone_styles");
-    __saStyle.textContent = __saReplaceImageTokens(__saStyle.textContent);
-
-    document.querySelectorAll("img[data-embedded-src]").forEach((image) => {
-      const token = image.dataset.embeddedSrc;
-      const meta = __saMeta.get(token);
-      const url = __saUrls.get(token);
-      if (!url) return;
-      if (meta?.width && !image.hasAttribute("width")) image.setAttribute("width", String(meta.width));
-      if (meta?.height && !image.hasAttribute("height")) image.setAttribute("height", String(meta.height));
-      image.src = url;
-      image.removeAttribute("data-embedded-src");
-    });
-
-    document.querySelectorAll("video[data-embedded-poster]").forEach((video) => {
-      const url = __saUrls.get(video.dataset.embeddedPoster);
-      if (url) video.poster = url;
-      video.removeAttribute("data-embedded-poster");
-    });
-
-    document.querySelectorAll("*").forEach((element) => {
-      element.getAttributeNames().forEach((name) => {
-        if (name === "data-embedded-src") return;
-        const value = element.getAttribute(name);
-        if (!value || !value.includes("__ASSET_")) return;
-        const resolvedValue = __saReplaceImageTokens(value);
-        const resolvedName = name === "data-preview-data-embedded-src"
-          ? "data-preview-src"
-          : name === "data-gallery-data-embedded-src"
-            ? "data-gallery-src"
-            : name;
-        if (resolvedName !== name) element.removeAttribute(name);
-        element.setAttribute(resolvedName, resolvedValue);
-      });
-    });
-
-    window.__resolveEmbeddedAsset = __saMaterialize;
-    window.__standaloneAssetStats = {
-      total: __saMeta.size,
-      images: __saImageTokens.length,
-      videos: document.querySelectorAll("video").length,
-      bytes: [...__saMeta.values()].reduce((sum, item) => sum + item.bytes, 0),
-    };
-
-    window.addEventListener("pagehide", (event) => {
-      if (event.persisted) return;
-      __saUrls.forEach((url) => URL.revokeObjectURL(url));
-    });
-  }
-
 const header = document.querySelector(".site-header");
 const hero = document.querySelector(".hero");
 const revealLayer = document.querySelector(".hero-reveal");
@@ -4531,6 +4411,26 @@ const heroCopy = document.querySelector(".hero-copy");
 const heroTitle = document.querySelector("#hero-title");
 const darkSurfaces = [hero, ...document.querySelectorAll(".dark-surface")].filter(Boolean);
 const videos = document.querySelectorAll("video");
+const prepareVideo = (video) => {
+  if (video.dataset.poster) {
+    video.poster = video.dataset.poster;
+    delete video.dataset.poster;
+  }
+  video.preload = "metadata";
+};
+if ("IntersectionObserver" in window) {
+  const nearVideo = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        prepareVideo(entry.target);
+        nearVideo.unobserve(entry.target);
+      }
+    }
+  }, { rootMargin: "240px 0px" });
+  videos.forEach(video => nearVideo.observe(video));
+} else {
+  videos.forEach(prepareVideo);
+}
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touchPlayback = window.matchMedia("(max-width: 1180px), (pointer: coarse)").matches;
 const modelStories = [...document.querySelectorAll("[data-model-story]")];
@@ -4787,7 +4687,6 @@ videos.forEach((video) => {
   video.playsInline = true;
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "");
-  video.preload = "none";
 
   const setVideoRatio = () => {
     if (video.videoWidth && video.videoHeight) {
@@ -5705,15 +5604,15 @@ window.addEventListener("pagehide", () => {
 </script>
 
 
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a038__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="886248" data-sha256="6ef22af4d34a12da468ea7c33d383a42fa1c5a537355457a1e1b05874db587db" data-url="./assets/a038.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a039__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="2992434" data-sha256="60da5fe157b6e339c4ada0f14350979167bd91910a48c27e11313c18bf9c3040" data-url="./assets/a039.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a040__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="1718742" data-sha256="a96d27e32363e318f0d8cdcf09bc9730b93fa510824fdf48ef68f3410833149b" data-url="./assets/a040.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a041__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="824075" data-sha256="28c332a02962d6fed118e2d07392e0445e664b9d8415af258066858a6a197db7" data-url="./assets/a041.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a042__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="2347226" data-sha256="af55c5158db1503c434c9fc397e8af3fad88cca5a040d60881fdded311e80de5" data-url="./assets/a042.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a043__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="634997" data-sha256="796a720ea6363136d91d13e7bd0a376c42ab34ca6567850098eaf9d2c2bef09a" data-url="./assets/a043.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a044__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="1584158" data-sha256="471fed7acca84164fcf5c7b29cac9f1755f3199d032f09075117f7e600ed6d47" data-url="./assets/a044.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a045__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="1107353" data-sha256="438ab4dc19aec751e2a255084ee15f7921e35d9f05ce99ff9ddd6a2e03514a81" data-url="./assets/a045.mp4"></script>
-<script type="application/octet-stream" data-embedded-asset data-token="__ASSET_a046__" data-mime="video/mp4" data-kind="video" data-width="0" data-height="0" data-bytes="2418414" data-sha256="eb57545a943ebe23543949960999ec9a347918c9344b180ea27770d9d2a80770" data-url="./assets/a046.mp4"></script>
+
+
+
+
+
+
+
+
+
 </body>
 </html>
 
