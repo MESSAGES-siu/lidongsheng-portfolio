@@ -480,7 +480,8 @@ a {
 }
 
 .dark-section {
-  padding: clamp(86px, 10vw, 150px) clamp(16px, 2vw, 42px);
+  --feature-gutter: clamp(16px, 2vw, 42px);
+  padding: clamp(86px, 10vw, 150px) var(--feature-gutter);
   color: var(--white);
   background:
     radial-gradient(circle at 20% 8%, rgba(0, 113, 227, 0.16), transparent 28%),
@@ -555,9 +556,9 @@ a {
   --feature-overlay-opacity: 0.92;
   position: relative;
   display: block;
-  width: 100vw;
+  width: auto;
   min-height: 280svh;
-  margin: 0 calc(50% - 50vw) clamp(110px, 12vw, 180px);
+  margin: 0 calc(-1 * var(--feature-gutter)) clamp(110px, 12vw, 180px);
   transform: none;
 }
 
@@ -591,7 +592,7 @@ a {
 }
 
 .video-feature .media-frame video {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .video-feature .media-frame::after {
@@ -3219,9 +3220,9 @@ html.is-auto-browsing {
 
 @media (max-width: 980px) {
   .video-feature {
-    width: 100vw;
+    width: auto;
     min-height: 188svh;
-    margin: 0 calc(50% - 50vw) 78px;
+    margin: 0 calc(-1 * var(--feature-gutter)) 78px;
   }
 
   .video-feature .media-frame {
@@ -3237,7 +3238,7 @@ html.is-auto-browsing {
   .video-feature .media-frame video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .video-feature .feature-copy,
@@ -5015,7 +5016,7 @@ function updateScrollMotion() {
     const isPhone = innerWidth <= 700;
     const isTablet = !isPhone && innerWidth <= 980;
     const stageStart = isPhone ? 0.86 : isTablet ? 0.8 : 0.74;
-    const stagePeak = isPhone ? 1 : isTablet ? 1.02 : 1.04;
+    const stagePeak = 1;
     const stageEnd = isPhone ? 0.9 : isTablet ? 0.86 : 0.82;
     const startRadius = isPhone ? 22 : isTablet ? 28 : 36;
     const endRadius = isPhone ? 18 : isTablet ? 22 : 28;
