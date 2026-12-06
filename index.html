@@ -791,12 +791,6 @@ a {
 }
 
 .ai-feature-story { min-height: 220svh; }
-.ai-feature-story .media-frame { position: sticky; isolation: isolate; }
-.ai-feature-story .media-frame video { position: relative; z-index: 0; }
-.ai-feature-story .ai-video-controls { position: absolute; top: clamp(16px, 2.4vh, 30px); right: clamp(16px, 3vw, 40px); bottom: auto; z-index: 20; display: flex; gap: 8px; opacity: 1; visibility: visible; pointer-events: auto; }
-.ai-feature-story .ai-video-controls button { min-height: 42px; padding: 0 15px; border: 1px solid rgba(255,255,255,.52); border-radius: 999px; color: #fff; background: rgba(8,10,14,.9); font: 700 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; box-shadow: 0 4px 18px rgba(0,0,0,.3); backdrop-filter: blur(12px); cursor: pointer; }
-.ai-feature-story .ai-video-controls button:hover, .ai-feature-story .ai-video-controls button:focus-visible { background: #087cff; outline: none; }
-@media (max-width: 700px) { .ai-feature-story .ai-video-controls { top: 12px; right: 12px; gap: 6px; } .ai-feature-story .ai-video-controls button { min-height: 38px; padding: 0 11px; font-size: 12px; } }
 .install-feature-chapter { margin-bottom: clamp(4rem, 8vw, 8rem); }
 .install-case-card {
   --case-opacity: 1;
@@ -3755,6 +3749,10 @@ img {
 .ai-featured-case .video-card-copy p { margin: 10px 0 0; color: rgba(245,245,247,.62); line-height: 1.65; }
 .ai-featured-case .ai-video-meta { flex: 0 0 auto; color: rgba(245,245,247,.5); font-size: 13px; }
 @media (max-width: 700px) { .ai-featured-case .video-card-copy { display: block; } .ai-featured-case .ai-video-meta { display: block; margin-top: 12px; } }
+
+.video-feature .media-frame > video { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.video-feature .feature-copy { pointer-events: none; }
+video:fullscreen { object-fit: contain !important; }
 </style>
 </head>
   <body>
@@ -3854,12 +3852,7 @@ img {
 
         <article class="video-feature ai-feature-story reveal-up" data-motion="video-focus">
           <div class="media-frame">
-            <video class="auto-video ratio-video" aria-label="播放 AI 作品集重点案例" data-lazy-src="./assets/ai-portfolio.mp4" poster="./assets/ai-portfolio-poster.jpg" muted loop playsinline controls preload="none"></video>
-            <div class="ai-video-controls" aria-label="AI 视频控制">
-              <button type="button" data-ai-play aria-label="播放或暂停 AI 视频">播放</button>
-              <button type="button" data-ai-sound aria-label="打开视频声音">开启声音</button>
-              <button type="button" data-ai-fullscreen aria-label="全屏播放 AI 视频">全屏</button>
-            </div>
+            <video class="auto-video ratio-video" aria-label="播放 AI 作品集重点案例" src="./assets/ai-portfolio.mp4" poster="./assets/ai-portfolio-poster.jpg" muted loop playsinline controls preload="none"></video>
             <div class="feature-copy" data-motion="copy-fade">
               <p class="eyebrow">Featured AI Motion Case</p>
               <h3>AI 视觉作品集</h3>
@@ -3877,8 +3870,8 @@ img {
             <video
               class="auto-video ratio-video"
               aria-label="播放家具收纳结构动画"
-              data-embedded-src="__ASSET_a040__"
-              data-embedded-poster="__ASSET_a033__"
+              src="./assets/a040.mp4"
+              poster="./assets/a033.webp"
               muted
               loop
               playsinline
@@ -3909,13 +3902,13 @@ img {
             <div class="video-grid video-grid-duo install-case-grid">
               <article class="video-card install-case-card reveal-up" data-video-motion="assembly">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放安装动画案例一" data-lazy-src="./assets/install-case-01.mp4" muted loop playsinline controls preload="none"></video>
+                  <video class="ratio-video" aria-label="播放安装动画案例一" src="./assets/install-case-01.mp4" muted loop playsinline controls preload="none" poster="./assets/install-case-01.jpg"></video>
                 </div>
                 <div class="video-card-copy"><span>重点案例 · 01 · 720P 高清压缩，加载更流畅</span><h4>产品安装动画 01</h4></div>
               </article>
               <article class="video-card install-case-card reveal-up" data-video-motion="assembly">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放安装动画案例二" data-lazy-src="./assets/install-case-02.mp4" muted loop playsinline controls preload="none"></video>
+                  <video class="ratio-video" aria-label="播放安装动画案例二" src="./assets/install-case-02.mp4" muted loop playsinline controls preload="none" poster="./assets/install-case-02.jpg"></video>
                 </div>
                 <div class="video-card-copy"><span>重点案例 · 02 · 720P 高清压缩，加载更流畅</span><h4>产品安装动画 02</h4></div>
               </article>
@@ -3932,7 +3925,7 @@ img {
             <div class="video-grid video-grid-editorial">
               <article class="video-card video-card-primary reveal-up" style="--i: 2" data-video-motion="aperture">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放空调产品动态视觉" data-embedded-src="__ASSET_a044__" muted loop playsinline controls preload="none"></video>
+                  <video class="ratio-video" aria-label="播放空调产品动态视觉" src="./assets/a044.mp4" muted loop playsinline controls preload="none" poster="./assets/a044.jpg"></video>
                 </div>
                 <div class="video-card-copy">
                   <span>工作案例 · 01</span>
@@ -3941,7 +3934,7 @@ img {
               </article>
               <article class="video-card video-card-secondary reveal-up" style="--i: 0" data-video-motion="cinema-pan">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放冰箱产品视频" data-embedded-src="__ASSET_a045__" muted loop playsinline controls preload="none"></video>
+                  <video class="ratio-video" aria-label="播放冰箱产品视频" src="./assets/a045.mp4" muted loop playsinline controls preload="none" poster="./assets/a045.jpg"></video>
                 </div>
                 <div class="video-card-copy">
                   <span>工作案例 · 02</span>
@@ -3953,8 +3946,8 @@ img {
                   <video
                     class="ratio-video"
                     aria-label="播放除湿机视频"
-                    data-embedded-src="__ASSET_a046__"
-                    data-embedded-poster="__ASSET_a037__"
+                    src="./assets/a046.mp4"
+                    poster="./assets/a037.webp"
                     muted
                     loop
                     playsinline
@@ -3984,8 +3977,8 @@ img {
                   <video
                     class="ratio-video"
                     aria-label="播放家具生长动画"
-                    data-embedded-src="__ASSET_a042__"
-                    data-embedded-poster="__ASSET_a035__"
+                    src="./assets/a042.mp4"
+                    poster="./assets/a035.webp"
                     muted
                     loop
                     playsinline
@@ -4003,8 +3996,8 @@ img {
                   <video
                     class="ratio-video"
                     aria-label="播放产品安装动画"
-                    data-embedded-src="__ASSET_a043__"
-                    data-embedded-poster="__ASSET_a036__"
+                    src="./assets/a043.mp4"
+                    poster="./assets/a036.webp"
                     muted
                     loop
                     playsinline
@@ -4022,8 +4015,8 @@ img {
                   <video
                     class="ratio-video"
                     aria-label="播放家具动画 02"
-                    data-embedded-src="__ASSET_a041__"
-                    data-embedded-poster="__ASSET_a034__"
+                    src="./assets/a041.mp4"
+                    poster="./assets/a034.webp"
                     muted
                     loop
                     playsinline
@@ -4050,7 +4043,7 @@ img {
             <div class="video-grid video-grid-duo">
               <article class="video-card reveal-up" style="--i: 6" data-video-motion="particle-left">
                 <div class="video-card-media">
-                  <video class="ratio-video" aria-label="播放粒子案例 01" data-embedded-src="__ASSET_a038__" muted loop playsinline controls preload="none"></video>
+                  <video class="ratio-video" aria-label="播放粒子案例 01" src="./assets/a038.mp4" muted loop playsinline controls preload="none" poster="./assets/a038.jpg"></video>
                 </div>
                 <div class="video-card-copy">
                   <span>粒子视觉 · 07</span>
@@ -4062,8 +4055,8 @@ img {
                   <video
                     class="ratio-video"
                     aria-label="播放粒子案例 02"
-                    data-embedded-src="__ASSET_a039__"
-                    data-embedded-poster="__ASSET_a032__"
+                    src="./assets/a039.mp4"
+                    poster="./assets/a032.webp"
                     muted
                     loop
                     playsinline
@@ -4515,100 +4508,11 @@ img {
       });
     });
 
-    const __saQueue = [];
-    const __saQueued = new Set();
-    let __saDraining = false;
-
-    const __saLoadVideo = async (video) => {
-      const token = video.dataset.embeddedSrc;
-      if (!token) return;
-      const url = await __saMaterialize(token);
-      video.src = url;
-      video.removeAttribute("data-embedded-src");
-      video.load();
-      if (typeof window.__portfolioRequestVideoAutoPlay === "function") {
-        window.__portfolioRequestVideoAutoPlay();
-      }
-    };
-
-    const __saDrain = async () => {
-      if (__saDraining) return;
-      __saDraining = true;
-      while (__saQueue.length) {
-        const video = __saQueue.shift();
-        try { await __saLoadVideo(video); }
-        catch (error) { console.error("Embedded video failed", error); }
-      }
-      __saDraining = false;
-    };
-
-    const __saEnqueue = (video) => {
-      if (!video?.dataset.embeddedSrc || __saQueued.has(video)) return;
-      __saQueued.add(video);
-      __saQueue.push(video);
-      __saDrain();
-    };
-
-    const __saVideos = [...document.querySelectorAll("video[data-embedded-src]")];
-    const __saTouchPlayback = matchMedia("(max-width: 1180px), (pointer: coarse)").matches;
-    const __saLoadVideoForTouch = (video) => {
-      const token = video?.dataset.embeddedSrc;
-      if (!token) return;
-      const url = __saUrls.get(token) || __saMeta.get(token)?.url;
-      if (url) {
-        video.src = url;
-        video.removeAttribute("data-embedded-src");
-        video.preload = "none";
-        video.load();
-        return;
-      }
-      __saEnqueue(video);
-    };
-    document.querySelectorAll("video[data-lazy-src]").forEach((video) => {
-      const load = () => { if (!video.hasAttribute("data-lazy-src")) return; const source = video.getAttribute("data-lazy-src"); if (!source) return; video.src = source; video.removeAttribute("data-lazy-src"); video.load(); };
-      video.addEventListener("focusin", load, { once: true });
-      video.addEventListener("click", load, { once: true });
-      if (__saTouchPlayback) {
-        video.addEventListener("pointerdown", load, { once: true });
-      } else {
-        video.addEventListener("pointerenter", load, { once: true });
-        if ("IntersectionObserver" in window) { const io = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: "180px" }); io.observe(video); }
-      }
-    });
-    if (__saTouchPlayback) {
-      __saVideos.forEach((video) => {
-        video.preload = "none";
-        video.addEventListener("pointerdown", () => __saLoadVideoForTouch(video), { once: true });
-        video.addEventListener("focusin", () => __saLoadVideoForTouch(video), { once: true });
-        video.addEventListener("click", () => __saLoadVideoForTouch(video), { once: true });
-      });
-    } else if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          __saEnqueue(entry.target);
-        });
-      }, {
-        rootMargin: Math.min(innerWidth, innerHeight) <= 700 ? "320px 0px" : innerWidth <= 1180 ? "600px 0px" : "900px 0px",
-        threshold: 0.01,
-      });
-      __saVideos.forEach((video) => observer.observe(video));
-    } else {
-      __saVideos.forEach(__saEnqueue);
-    }
-
-    if (!__saTouchPlayback) __saVideos.forEach((video) => {
-      video.addEventListener("pointerenter", () => __saEnqueue(video), { once: true });
-      video.addEventListener("focusin", () => __saEnqueue(video), { once: true });
-      video.addEventListener("click", () => __saEnqueue(video), { once: true });
-    });
-
     window.__resolveEmbeddedAsset = __saMaterialize;
     window.__standaloneAssetStats = {
       total: __saMeta.size,
       images: __saImageTokens.length,
-      videos: __saVideos.length,
+      videos: document.querySelectorAll("video").length,
       bytes: [...__saMeta.values()].reduce((sum, item) => sum + item.bytes, 0),
     };
 
@@ -4797,7 +4701,7 @@ const playManagedVideo = (video) => {
     !autoPlayingVideos.has(video) ||
     document.hidden ||
     !video.paused ||
-    video.readyState < 2
+    video.error
   ) return;
   const now = performance.now();
   const lastAttempt = autoPlayLastAttempt.get(video) || 0;
@@ -4882,7 +4786,7 @@ videos.forEach((video) => {
   video.playsInline = true;
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "");
-  video.preload = touchPlayback ? "none" : "metadata";
+  video.preload = "none";
 
   const setVideoRatio = () => {
     if (video.videoWidth && video.videoHeight) {
@@ -4925,28 +4829,6 @@ window.addEventListener("resize", requestVideoAutoPlay);
 window.addEventListener("orientationchange", requestVideoAutoPlay);
 document.addEventListener("visibilitychange", requestVideoAutoPlay);
 
-document.querySelectorAll(".ai-feature-story").forEach((story) => {
-  const video = story.querySelector("video");
-  const playButton = story.querySelector("[data-ai-play]");
-  const soundButton = story.querySelector("[data-ai-sound]");
-  const fullscreenButton = story.querySelector("[data-ai-fullscreen]");
-  const ensureVideoLoaded = () => {
-    const source = video.dataset.lazySrc;
-    if (source) { video.src = source; video.removeAttribute("data-lazy-src"); video.load(); }
-  };
-  const syncButtons = () => {
-    if (playButton) { playButton.textContent = video.paused ? "播放" : "暂停"; playButton.setAttribute("aria-label", video.paused ? "播放 AI 视频" : "暂停 AI 视频"); }
-    if (soundButton) { soundButton.textContent = video.muted ? "开启声音" : "静音"; soundButton.setAttribute("aria-label", video.muted ? "打开视频声音" : "关闭视频声音"); }
-  };
-  playButton?.addEventListener("click", () => { ensureVideoLoaded(); if (video.paused) video.play().catch(() => {}); else video.pause(); });
-  soundButton?.addEventListener("click", () => { ensureVideoLoaded(); video.muted = !video.muted; video.volume = 1; video.play().catch(() => {}); syncButtons(); });
-  fullscreenButton?.addEventListener("click", () => {
-    if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-    else if (document.fullscreenElement) document.exitFullscreen?.();
-    else (story.querySelector(".media-frame")?.requestFullscreen || video.requestFullscreen)?.call(story.querySelector(".media-frame") || video);
-  });
-  video.addEventListener("play", syncButtons); video.addEventListener("pause", syncButtons); video.addEventListener("volumechange", syncButtons); syncButtons();
-});
 
 document.querySelectorAll(".video-feature").forEach((featuredVideoStory) => {
   const featuredVideo = featuredVideoStory.querySelector("video");
